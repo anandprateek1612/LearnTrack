@@ -1,0 +1,60 @@
+Student: Fields include id, firstName, lastName, email, batch, and active (boolean). Demonstrates constructor overloading with one constructor excluding email and another including it.
+Course: Fields include id, courseName, description, durationInWeeks, and active (boolean).
+Enrollment: Fields include id, studentId, courseId, enrollmentDate, and status (String).
+
+Person (Base Class)
+Fields: id, firstName, lastName, email
+Default and parameterized constructors
+Getters and setters for all fields
+toString() method
+Student (extends Person)
+Inherits: id, firstName, lastName, email from Person
+Additional fields: batch, active
+Constructor overloading demonstrated:
+Constructor without email
+Constructor with email
+Calls super() to initialize parent class
+Trainer (extends Person)
+Inherits: id, firstName, lastName, email from Person
+Additional fields: specialization, yearsOfExperience, active
+Parameterized constructor calling super()
+
+
+Key Features:
+✅ Encapsulation: Private fields with public getters/setters
+✅ Inheritance: Both Student and Trainer extend Person
+✅ Constructor Overloading: Demonstrated in the Student class
+✅ Polymorphism: Both child classes inherit methods from Person
+
+1. IdGenerator Utility (utilities/IdGenerator.java)
+Static fields: studentIdCounter, courseIdCounter, trainerIdCounter, enrollmentIdCounter
+Static methods:
+getNextStudentId() - generates unique student IDs
+getNextCourseId() - generates unique course IDs ✓
+getNextTrainerId() - generates unique trainer IDs
+getNextEnrollmentId() - generates unique enrollment IDs
+resetAllCounters() - utility for resetting all counters
+2. StudentService (services/StudentService.java)
+Uses IdGenerator.getNextStudentId() for automatic ID generation
+Method Overloading Examples:
+addStudent() - 3 overloads (different parameter combinations)
+removeStudent() - 3 overloads (by ID, by name, by object)
+updateStudent() - 4 overloads (update status, email, batch, all details)
+listStudents() - 2 overloads (list all, list by batch)
+3. CourseService (services/CourseService.java) - ✓ NEW
+Uses IdGenerator.getNextCourseId() for automatic ID generation
+Method Overloading Examples:
+addCourse() - 3 overloads (different parameter combinations)
+removeCourse() - 3 overloads (by ID, by name, by object)
+updateCourse() - 4 overloads (active, name/desc, duration, all details)
+listCourses() - 3 overloads (list all, active only, by duration range)
+
+
+
+The implementation showcases:
+✅ Constructor overloading in Student class
+✅ Method overloading in StudentService and CourseService
+✅ Static methods in IdGenerator (getNextStudentId(), getNextCourseId(), etc.)
+✅ Encapsulation with private fields and public getters/setters
+✅ Inheritance (Student, Trainer extend Person)
+✅ Method overriding (getDisplayName() in Student and Trainer)
