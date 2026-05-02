@@ -8,22 +8,34 @@ LearnTrack is a comprehensive Java learning project demonstrating core OOP conce
 ```
 LearnTrack/
 ├── src/
-│   ├── UI.Main.java (Menu-driven application)
+│   ├── Main.java (Menu-driven application)
+│   ├── constants/
+│   │   ├── AppConstants.java
+│   │   └──  MenuOptions.java
 │   ├── entities/
 │   │   ├── Person.java         (Base class)
 │   │   ├── Student.java        (extends Person)
 │   │   ├── Trainer.java        (extends Person)
 │   │   ├── Course.java
+│   │   ├── EnrollmentStatus.java (ENUM)
 │   │   └── Enrollment.java
 │   ├── services/
-│   │   ├── StudentService.java    (CRUD + overloading)
-│   │   ├── CourseService.java     (CRUD + overloading)
+│   │   ├── StudentService.java    (CRUD + overloading, exception handling)
+│   │   ├── CourseService.java     (CRUD + overloading, exception handling)
 │   │   └── EnrollmentService.java (validation + management)
 │   ├── utilities/
+│   │   ├── InputValidator.java  (input validation)
 │   │   └── IdGenerator.java (static methods)
+│   ├── exceptions/
+│   │   └── EntityNotFoundException.java (custom exception)
+│   ├── entities/
+│   │   ├── Person.java         (Base class)
+│   │   ├── Student.java        (extends Person)
 │   └── docs/
-│       ├── Setup_Instructions.md
-│       └── JVM_Basics.md
+│   │   ├── Design_Notes.md
+│   │   ├── Setup_Instructions.md
+│   │   ├── JVM_Basics.md
+│   │   └── README.md
 ```
 
 ## Core Features Implemented
@@ -85,6 +97,21 @@ IdGenerator utility with static:
 - Validation of enrollment status
 - Prevention of duplicate enrollments
 - Empty field validation
+
+### 9. Exception Handling
+- Introduced `EntityNotFoundException` for consistent error handling.
+- Used in `StudentService` and `CourseService` to handle cases where entities are not found.
+- Example:
+  ```java
+  public Student getStudent(int studentId) throws EntityNotFoundException {
+      for (Student student : studentList) {
+          if (student.getId() == studentId) {
+              return student;
+          }
+      }
+      throw new EntityNotFoundException("Student with ID " + studentId + " not found");
+  }
+  ```
 
 ## Application Features
 
@@ -253,4 +280,3 @@ Select an option:
 ## Conclusion
 
 LearnTrack is a comprehensive demonstration of Java OOP principles in a real-world application context. The menu-driven interface provides hands-on experience with user input handling, data management, and service-oriented architecture. This project serves as an excellent foundation for understanding how to build scalable Java applications.
-
